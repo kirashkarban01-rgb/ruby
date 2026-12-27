@@ -38,9 +38,10 @@
 ```text
 ruby-inventory/
 ├── README.md
-├── main.rb             # Запуск контрольної роботи Inventory
-├── inventory.rb
-├── data/products.json
+├── Kontrol'na robota/
+│   ├── main.rb
+│   ├── inventory.rb
+│   └── data/products.json
 ├── lab01/
 │   ├── main.rb         # Меню трьох завдань
 │   ├── word_stats.rb
@@ -90,7 +91,16 @@ bundle exec ruby test/check.rb
 
 Для лабораторної №7 потрібна бібліотека CSV. Якщо Ruby не знаходить її, виконайте `gem install csv`. Додавання, редагування й видалення оцінок змінюють файл `lab07/students.csv`.
 
-Для лабораторних №8–10 запустіть `ruby check.rb` у папці відповідної роботи. Для контрольної роботи Inventory запустіть `ruby main.rb` у корені репозиторію.
+Для лабораторних №8–10 запустіть `ruby check.rb` у папці відповідної роботи.
+
+### Контрольна робота
+
+Щоб запустити [контрольну роботу](./Kontrol%27na%20robota), виконайте з кореня репозиторію
+
+```bash
+cd "Kontrol'na robota"
+ruby main.rb
+```
 
 ## 📝 Правила ведення репозиторію
 
