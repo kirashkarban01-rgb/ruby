@@ -1,0 +1,8 @@
+.DS_Store
+.bundle/
+vendor/bundle/
+lab04/stats.json
+lab05/expenses.json
+lab05/expenses-*.csv
+lab07/report.txt
+lab09/report.txt

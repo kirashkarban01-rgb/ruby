@@ -1,0 +1,8 @@
+[
+  {"name":"Зошит", "category":"Канцелярія", "quantity":12, "price_in_kopecks":3550},
+  {"name":"Ручка", "category":"Канцелярія", "quantity":3, "price_in_kopecks":1599},
+  {"name":"Олівець", "category":"Канцелярія", "quantity":0, "price_in_kopecks":1200},
+  {"name":"Миша", "category":"Техніка", "quantity":4, "price_in_kopecks":45000},
+  {"name":"Клавіатура", "category":"Техніка", "quantity":2, "price_in_kopecks":79900},
+  {"name":"Основи Ruby", "category":"Книги", "quantity":5, "price_in_kopecks":32050}
+]

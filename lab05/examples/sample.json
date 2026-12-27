@@ -1,0 +1,8 @@
+[
+  {"id": 13, "date": "2026-12-10", "amount_in_kopecks": 35000, "category": "study", "description": "Підручник з Ruby"},
+  {"id": 10, "date": "2026-11-30", "amount_in_kopecks": 12550, "category": "food", "description": "Обід"},
+  {"id": 12, "date": "2026-12-01", "amount_in_kopecks": 8500, "category": "food", "description": "Кава та сендвіч"},
+  {"id": 11, "date": "2026-12-01", "amount_in_kopecks": 3000, "category": "transport", "description": "Метро"},
+  {"id": 14, "date": "2026-12-15", "amount_in_kopecks": 35000, "category": "entertainment", "description": "Квиток у театр"},
+  {"id": 15, "date": "2026-12-16", "amount_in_kopecks": 4099, "category": "other", "description": "Поштові послуги"}
+]
