@@ -29,10 +29,27 @@ module Validator
       "Вік має бути цілим числом від 18 до 100."
     end
   end
-  EMAIL = lambda do |value|
-    pattern = /\A[^\s@.]+(?:\.[^\s@.]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}\z/
-    "Некоректний формат email." unless value.is_a?(String) && value.match?(pattern)
+  def valid_email?(value)
+    return false unless value.is_a?(String) && value.count("@") == 1
+
+    name, domain = value.split("@", -1)
+    return false if name.empty? || name.match?(/\s/)
+    return false if name.start_with?(".") || name.end_with?(".") || name.include?("..")
+
+    # Остання частина домену має містити принаймні дві латинські літери.
+    parts = domain.split(".", -1)
+    return false if parts.size < 2
+    return false unless parts.pop.match?(/\A[a-zA-Z]{2,}\z/)
+
+    parts.all? do |part|
+      part.match?(/\A[a-zA-Z0-9-]+\z/) && !part.start_with?("-") && !part.end_with?("-")
+    end
   end
+
+  EMAIL = lambda do |value|
+    "Некоректний формат email." unless valid_email?(value)
+  end
+
   DIGIT = ->(v) { "Додайте хоча б одну цифру." unless v.is_a?(String) && v.match?(/[0-9]/) }
   UPPER = ->(v) { "Додайте велику літеру." unless v.is_a?(String) && v.match?(/\p{Lu}/) }
   PARENT = lambda do |v|
@@ -55,9 +72,11 @@ module Validator
     if age.is_a?(Integer) && age < 21
       fields[:parent_email] = Array(fields[:parent_email]) + [PARENT]
     end
-    fields.each_with_object({}) do |(field, rules), errors|
+    errors = {}
+    fields.each do |field, rules|
       errors[field] = validate(user[field], rules)
     end
+    errors
   end
 
   def process_users(users)

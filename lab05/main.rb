@@ -1,3 +1,4 @@
+require "csv"
 require_relative "tracker"
 
 STDIN.set_encoding("UTF-8")
@@ -154,12 +155,14 @@ class Console
     path = File.join(__dir__, "expenses-#{Time.now.strftime('%Y%m%d-%H%M%S-%6N')}.csv")
     File.open(path, "wx:UTF-8") do |file|
       file.write("\uFEFF")
-      file.puts "ID,Дата,Категорія,Сума (грн),Опис"
-      sorted(rows).each do |r|
-        # Екрануємо лапки та захищаємо опис від виконання як формули.
-        text = r["description"].gsub('"', '""')
+      csv = CSV.new(file)
+      csv << ["ID", "Дата", "Категорія", "Сума (грн)", "Опис"]
+      sorted(rows).each do |row|
+        # Табличний редактор може сприйняти такий опис як формулу.
+        text = row["description"]
         text = "'" + text if text.match?(/\A[[:space:]]*[=+@-]/)
-        file.puts [r["id"], r["date"], r["category"], money(r["amount_in_kopecks"]), '"' + text + '"'].join(",")
+        amount = money(row["amount_in_kopecks"])
+        csv << [row["id"], row["date"], row["category"], amount, text]
       end
     end
     puts "Експортовано у #{File.basename(path)}."

@@ -83,8 +83,9 @@ class EventBus
           end
         end
         # Збираємо ланцюжок з кінця, тому перший middleware запускається першим.
-        chain = @middleware.reverse_each.reduce(finish) do |following, middleware|
-          wrap(middleware, following)
+        chain = finish
+        @middleware.reverse_each do |middleware|
+          chain = wrap(middleware, chain)
         end
         chain.call(payload)
       end
@@ -97,7 +98,11 @@ class EventBus
   end
 
   def stats
-    COUNTERS.to_h { |key| [key, @counters.values.sum { |row| row[key] }] }
+    totals = {}
+    COUNTERS.each do |key|
+      totals[key] = @counters.values.sum { |row| row[key] }
+    end
+    totals
   end
 
   def stats_by_event

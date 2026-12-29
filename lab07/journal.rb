@@ -49,10 +49,14 @@ class Journal
   end
 
   def averages(field)
-    @entries.group_by(&field).transform_values do |group|
-      # Порівнюємо точні дроби, округлюємо лише під час виведення.
-      Rational(group.sum(&:grade), group.size)
+    groups = @entries.group_by { |entry| entry[field] }
+    averages = {}
+    groups.each do |key, entries|
+      total = entries.sum { |entry| entry.grade }
+      # Округлюємо тільки для виведення, щоб правильно порівняти бали.
+      averages[key] = Rational(total, entries.size)
     end
+    averages
   end
 
   def summary(field)
